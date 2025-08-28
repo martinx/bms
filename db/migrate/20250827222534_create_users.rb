@@ -1,0 +1,12 @@
+# frozen_string_literal: true
+
+class CreateUsers < ActiveRecord::Migration[8.0]
+  def change
+    create_table :users do |t|
+      t.string :email, null: false, unique: true
+      t.string :password_digest, null: false
+      t.decimal :balance, default: 0.0, precision: 10, scale: 2
+      t.timestamps null: false
+    end
+  end
+end
